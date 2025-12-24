@@ -207,21 +207,29 @@ class HardwareInterface:
         self.pwm_params = PWMParams()
         self.servo_params = ServoParams()
         self.joint_checker = Joint_checker()
+        self.safe_mode = True
 
-    def set_actuator_postions(self, joint_angles, check_limits=True):
-        if check_limits:
+    def set_actuator_postions(self, joint_angles):
+        if self.safe_mode:
             self.joint_checker.check_limit(joint_angles)
-        send_servo_commands(self.pwm_params, self.servo_params, joint_angles)
-        if check_limits:
+            send_servo_commands(self.pwm_params, self.servo_params, joint_angles)
             self.joint_checker.update(joint_angles)
+        else:
+            send_servo_commands(self.pwm_params, self.servo_params, joint_angles)
 
-    def set_actuator_position(self, joint_angle, axis, leg, check_limits=True):
-        if check_limits:
+    def set_actuator_position(self, joint_angle, axis, leg):
+        if self.safe_mode:
             joint_angle = self.joint_checker.check_single_joint(joint_angle, axis, leg)
-        send_servo_command(self.pwm_params, self.servo_params, joint_angle, axis, leg)
-        if check_limits:
-            # Update the stored angle for this joint
+            send_servo_command(self.pwm_params, self.servo_params, joint_angle, axis, leg)
             self.joint_checker.pre_joint_angles[axis][leg] = joint_angle
+        else:
+            send_servo_command(self.pwm_params, self.servo_params, joint_angle, axis, leg)
+    
+    def enable_safe_mode(self):
+        self.safe_mode = True
+    
+    def disable_safe_mode(self):
+        self.safe_mode = False
 
 
 def angle_to_position(angle, servo_params, axis_index, leg_index):
