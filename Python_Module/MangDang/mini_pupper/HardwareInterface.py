@@ -47,14 +47,14 @@ class Joint_checker:
                             #print("Positive rotation")
                             
                             if (joint_angles[i][j] > self.joint_angles_maxLimit[i][j]): 
+                                print(f"Joint limit blocked: Motor {i} (abduction), Leg {j}, attempted {self.rad2deg(joint_angles[i][j]):.2f}°, limited to {self.rad2deg(self.joint_angles_maxLimit[i][j]):.2f}°")
                                 joint_angles[i][j] = self.joint_angles_maxLimit[i][j]
-                                print("Blockedddddddddddddddddddddddddd")
                                 self.cnt += 1
                         else :       #Negative rotation 
                             #print("Negative rotation")
                             if (joint_angles[i][j] < self.joint_angles_minLimit[i][j]): 
+                                print(f"Joint limit blocked: Motor {i} (abduction), Leg {j}, attempted {self.rad2deg(joint_angles[i][j]):.2f}°, limited to {self.rad2deg(self.joint_angles_minLimit[i][j]):.2f}°")
                                 joint_angles[i][j] = self.joint_angles_minLimit[i][j]
-                                print("Blockedddddddddddddddddddddddddd")
                                 self.cnt += 1 
 
                     else:    #Motor 1 in leg 1 and 3
@@ -63,14 +63,14 @@ class Joint_checker:
                         if (degchange[i][j] < 0):    #Positive rotation (maxlimit but < 0)
                             #print("Positive rotation")
                             if (joint_angles[i][j] < self.joint_angles_maxLimit[i][j]):
+                                print(f"Joint limit blocked: Motor {i} (abduction), Leg {j}, attempted {self.rad2deg(joint_angles[i][j]):.2f}°, limited to {self.rad2deg(self.joint_angles_maxLimit[i][j]):.2f}°")
                                 joint_angles[i][j] = self.joint_angles_maxLimit[i][j] 
-                                print("Blockedddddddddddddddddddddddddd")
                                 self.cnt += 1
                         else :                        #Negative rotation (minlimit but > 0)
                             #print("Negative rotation")
                             if (joint_angles[i][j] > self.joint_angles_minLimit[i][j]):
+                                print(f"Joint limit blocked: Motor {i} (abduction), Leg {j}, attempted {self.rad2deg(joint_angles[i][j]):.2f}°, limited to {self.rad2deg(self.joint_angles_minLimit[i][j]):.2f}°")
                                 joint_angles[i][j] = self.joint_angles_minLimit[i][j]
-                                print("Blockedddddddddddddddddddddddddd")
                                 self.cnt += 1
     #####################################################################################################################TESTING DONE 
 
@@ -93,19 +93,19 @@ class Joint_checker:
                         if (lim >=0) : 
                             if (joint_angles[i][j] >=0): 
                                 if (joint_angles[i][j] < lim) :
+                                    print(f"Joint limit blocked: Motor {i} (inner hip), Leg {j}, attempted {self.rad2deg(joint_angles[i][j]):.2f}°, limited to {self.rad2deg(lim):.2f}°")
                                     joint_angles[i][j] = lim
-                                    print("BLOCKKKKKKKKKKKKKKKKKKKKKKK") 
                                     self.cnt += 1 
                             else: 
+                                print(f"Joint limit blocked: Motor {i} (inner hip), Leg {j}, attempted {self.rad2deg(joint_angles[i][j]):.2f}°, limited to {self.rad2deg(lim):.2f}°")
                                 joint_angles[i][j] = lim
-                                print("BLOCKKKKKKKKKKKKKKKKKKKKKKK") 
                                 self.cnt += 1 
                         
                         else : 
                             if (joint_angles[i][j] < 0): 
                                 if (joint_angles[i][j] < lim): 
+                                    print(f"Joint limit blocked: Motor {i} (inner hip), Leg {j}, attempted {self.rad2deg(joint_angles[i][j]):.2f}°, limited to {self.rad2deg(lim):.2f}°")
                                     joint_angles[i][j] = lim
-                                    print("BLOCKKKKKKKKKKKKKKKKKKKKKKK")
                                     self.cnt += 1
                         
                     else:
@@ -123,8 +123,8 @@ class Joint_checker:
                         #Give the constrain for the motor_1 
                         if (joint_angles[i][j] >= 0): 
                             if (joint_angles[i][j] > lim) :
+                                print(f"Joint limit blocked: Motor {i} (inner hip), Leg {j}, attempted {self.rad2deg(joint_angles[i][j]):.2f}°, limited to {self.rad2deg(lim):.2f}°")
                                 joint_angles[i][j] = lim
-                                print("BLOCKKKKKKKKKKKKKKKKKKKKKKK")
                                 self.cnt += 1
 
 
@@ -135,8 +135,8 @@ class Joint_checker:
                         #if j == 0 : 
                             #print("Neg rotation")
                         if joint_angles[i][j] < self.joint_angles_maxLimit[i][j]:
+                            print(f"Joint limit blocked: Motor {i} (outer hip), Leg {j}, attempted {self.rad2deg(joint_angles[i][j]):.2f}°, limited to {self.rad2deg(self.joint_angles_maxLimit[i][j]):.2f}°")
                             joint_angles[i][j] = self.joint_angles_maxLimit[i][j]
-                            print("BLOCKKKKKKKKKKKKKKKKKKKKKKK")
                             self.cnt += 1
                     else:
                         #if j == 0 : 
@@ -159,32 +159,69 @@ class Joint_checker:
                         if (lim >= 0):
                             if (joint_angles[i][j] >= 0):
                                 if (joint_angles[i][j] > lim):
+                                    print(f"Joint limit blocked: Motor {i} (outer hip), Leg {j}, attempted {self.rad2deg(joint_angles[i][j]):.2f}°, limited to {self.rad2deg(lim):.2f}°")
                                     joint_angles[i][j] = lim
-                                    print("BLOCKKKKKKKKKKKKKKKKKKKKKKK")
                                     self.cnt += 1
                         else : 
                             if (joint_angles[i][j] >= 0):
+                                print(f"Joint limit blocked: Motor {i} (outer hip), Leg {j}, attempted {self.rad2deg(joint_angles[i][j]):.2f}°, limited to {self.rad2deg(lim):.2f}°")
                                 joint_angles[i][j] = lim
-                                print("BLOCKKKKKKKKKKKKKKKKKKKKKKK") 
                                 self.cnt += 1
                             else :
                                 if (joint_angles[i][j] > lim):
+                                    print(f"Joint limit blocked: Motor {i} (outer hip), Leg {j}, attempted {self.rad2deg(joint_angles[i][j]):.2f}°, limited to {self.rad2deg(lim):.2f}°")
                                     joint_angles[i][j] = lim
-                                    print("BLOCKKKKKKKKKKKKKKKKKKKKKKK") 
                                     self.cnt += 1 
 ######################################################################################################################## TESTING DONE
+
+    def check_single_joint(self, joint_angle, axis, leg):
+        """Check and enforce limits for a single joint angle.
+        
+        Parameters
+        ----------
+        joint_angle : float
+            The joint angle in radians
+        axis : int
+            The axis index (0=abduction, 1=inner hip, 2=outer hip)
+        leg : int
+            The leg index (0=front-right, 1=front-left, 2=back-right, 3=back-left)
+            
+        Returns
+        -------
+        float
+            The constrained joint angle
+        """
+        # Create a temporary joint angles array with the single joint
+        temp_joint_angles = np.copy(self.pre_joint_angles)
+        temp_joint_angles[axis][leg] = joint_angle
+        
+        # Check the limit for this specific joint
+        self.check_limit(temp_joint_angles)
+        
+        # Return the potentially limited angle
+        return temp_joint_angles[axis][leg]
 
 
 class HardwareInterface:
     def __init__(self):
         self.pwm_params = PWMParams()
         self.servo_params = ServoParams()
+        self.joint_checker = Joint_checker()
 
-    def set_actuator_postions(self, joint_angles):
+    def set_actuator_postions(self, joint_angles, check_limits=True):
+        if check_limits:
+            self.joint_checker.check_limit(joint_angles)
         send_servo_commands(self.pwm_params, self.servo_params, joint_angles)
+        if check_limits:
+            self.joint_checker.update(joint_angles)
 
-    def set_actuator_position(self, joint_angle, axis, leg):
+    def set_actuator_position(self, joint_angle, axis, leg, check_limits=True):
+        if check_limits:
+            joint_angle = self.joint_checker.check_single_joint(joint_angle, axis, leg)
         send_servo_command(self.pwm_params, self.servo_params, joint_angle, axis, leg)
+        if check_limits:
+            # Update the stored angle for this joint
+            self.joint_checker.pre_joint_angles[axis][leg] = joint_angle
 
 
 def angle_to_position(angle, servo_params, axis_index, leg_index):
